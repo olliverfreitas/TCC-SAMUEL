@@ -1756,6 +1756,12 @@ html {
     background: #f0a04b;
 }
 
+/* Mesmas cores do marcador de origem em mapa-servicos.js. */
+.servicos__mapa-chave--origem {
+    border: 3px solid #1b3a6b;
+    background: #4a7fd4;
+}
+
 .mapa-balao p {
     margin: 0.25rem 0;
 }

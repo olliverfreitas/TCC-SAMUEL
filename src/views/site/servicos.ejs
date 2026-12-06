@@ -110,6 +110,12 @@
                 Atende pelo SUS
                 <span class="servicos__mapa-chave servicos__mapa-chave--particular"></span>
                 Não atende pelo SUS (marcador com borda tracejada)
+                <%# So aparece quando o mapa desenha o ponto de origem, ou seja,
+                    quando a busca veio da localizacao do navegador. %>
+                <% if (latitude !== null && longitude !== null) { %>
+                    <span class="servicos__mapa-chave servicos__mapa-chave--origem"></span>
+                    Você está aqui (localização aproximada)
+                <% } %>
             </p>
 
             <%# Atribuicao exigida pela licenca do OpenStreetMap. O Leaflet tambem a
