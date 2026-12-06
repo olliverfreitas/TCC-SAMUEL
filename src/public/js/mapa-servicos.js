@@ -38,8 +38,13 @@
 
     var mapa = L.map(caixa, { scrollWheelZoom: false });
 
-    var ladrilhos = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Endereco sem subdominio {s}: a politica de uso do OSM descontinuou a/b/c.
+    var ladrilhos = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
+        // O OSM recusa (403 "Access blocked") ladrilho pedido sem Referer, e o
+        // helmet manda Referrer-Policy: no-referrer para a pagina toda. Aqui so
+        // as imagens do mapa enviam a origem do site (nunca o caminho completo).
+        referrerPolicy: 'strict-origin-when-cross-origin',
         // Exigencia da licenca. Nao remover.
         attribution: '&copy; colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     });

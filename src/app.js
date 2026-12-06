@@ -39,7 +39,7 @@ app.set('views', path.join(__dirname, 'views'));
 // (RF29). O Leaflet em si e' servido por nos, de src/public/vendor.
 const diretivasCsp = {
     ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-    'img-src': ["'self'", 'data:', 'https://*.tile.openstreetmap.org'],
+    'img-src': ["'self'", 'data:', 'https://tile.openstreetmap.org'],
 };
 
 app.use(helmet({ contentSecurityPolicy: { directives: diretivasCsp } }));
