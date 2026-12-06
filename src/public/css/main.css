@@ -1261,11 +1261,24 @@ html {
     background: var(--cor-fundo-card);
 }
 
+/* Por padrao o navegador desenha o legend em cima da borda do fieldset,
+   cortando-a. Com float ele sai da borda e vira um titulo dentro do card,
+   sem perder a semantica (o leitor de tela continua lendo o enunciado
+   como rotulo do grupo de alternativas). */
 .quiz-pergunta legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.5rem;
     font-family: var(--fonte-display);
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--cor-tinta);
-    padding: 0 0.3rem;
+}
+
+/* O float acima exige que a primeira alternativa comece abaixo do enunciado. */
+.quiz-pergunta legend + .quiz-alternativa {
+    clear: both;
 }
 
 .quiz-alternativa {
