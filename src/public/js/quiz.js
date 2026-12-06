@@ -36,7 +36,11 @@
             });
         }
 
-        function mostrarPergunta(novoIndice) {
+        // moverFoco so e' usado ao trocar de pergunta: leva quem usa teclado ou
+        // leitor de tela direto para as novas alternativas. Na abertura da
+        // pagina nao, porque o foco programatico faz o navegador desenhar o anel
+        // de foco na primeira alternativa sem ninguem ter tocado no teclado.
+        function mostrarPergunta(novoIndice, moverFoco) {
             perguntas.forEach(function (campo, i) {
                 campo.hidden = i !== novoIndice;
             });
@@ -46,7 +50,9 @@
             botaoProxima.hidden = indice === total - 1;
             botaoEnviar.hidden = indice !== total - 1;
             atualizarProgressoVisual();
-            perguntas[indice].querySelector('input[type="radio"]').focus();
+            if (moverFoco) {
+                perguntas[indice].querySelector('input[type="radio"]').focus();
+            }
         }
 
         botaoProxima.addEventListener('click', function () {
@@ -54,11 +60,11 @@
                 window.alert('Selecione uma alternativa antes de continuar.');
                 return;
             }
-            mostrarPergunta(Math.min(total - 1, indice + 1));
+            mostrarPergunta(Math.min(total - 1, indice + 1), true);
         });
 
         botaoAnterior.addEventListener('click', function () {
-            mostrarPergunta(Math.max(0, indice - 1));
+            mostrarPergunta(Math.max(0, indice - 1), true);
         });
 
         function coletarRespostas() {
